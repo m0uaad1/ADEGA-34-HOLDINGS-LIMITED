@@ -1,67 +1,1067 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
   <meta charset="UTF-8" />
+  <title>ADEGA 34 HOLDINGS LIMITED - Επενδύσεις & Ακίνητη Περιουσία</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAP Garland, LLC</title>
+  <meta name="description" content="ADEGA 34 HOLDINGS LIMITED - Εταιρεία συμμετοχών με έδρα τη Λεμεσό, Κύπρος. Διαχείριση επενδύσεων και ακινήτων.">
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
   <style>
+    :root {
+      --bg-main: #05090f;
+      --bg-card: #070f1c;
+      --accent-gold: #f7b059;
+      --accent-blue: #3aa7ff;
+      --accent-soft-gold: rgba(247,176,89,0.32);
+      --accent-soft-blue: rgba(58,167,255,0.32);
+      --text-main: #f8fbff;
+      --text-muted: #b3c0d4;
+      --border-soft: rgba(255,255,255,0.16);
+      --shadow-strong: 0 18px 40px rgba(0,0,0,0.95);
+      --radius-xl: 1.6rem;
+      --transition-fast: 0.25s ease-out;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
     body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f0f0f0;
-      color: #333;
+      font-family:"DM Sans", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top, #16253c 0, #05090f 55%, #000000 100%);
+      color:var(--text-main);
+      min-height:100vh;
+      overflow-x:hidden;
+      scroll-behavior:smooth;
     }
+
+    ::-webkit-scrollbar { width:8px; }
+    ::-webkit-scrollbar-track { background:#020509; }
+    ::-webkit-scrollbar-thumb {
+      background:linear-gradient(to bottom,var(--accent-gold),var(--accent-blue));
+      border-radius:999px;
+    }
+
+    .page-wrapper { min-height:100vh; isolation:isolate; position:relative; }
+
+    .bg-glow {
+      position:fixed; inset:0; z-index:-2;
+      background-image:
+        radial-gradient(circle at 8% 0%, rgba(247,176,89,0.34), transparent 55%),
+        radial-gradient(circle at 95% 100%, rgba(58,167,255,0.4), transparent 55%),
+        linear-gradient(to bottom,#05090f 30%,#000000 100%);
+      opacity:.96;
+    }
+
+    .bg-noise {
+      position:fixed; inset:0; z-index:-1;
+      background-image:
+        radial-gradient(circle at 100% 0%, rgba(255,255,255,0.06), transparent 60%),
+        radial-gradient(circle at 0 100%, rgba(7,12,26,0.9), transparent 60%);
+      mix-blend-mode:screen;
+      opacity:.7;
+    }
+
+    .max-width {
+      max-width:1120px;
+      margin:0 auto;
+      padding:0 1.6rem;
+    }
+
+    /* HEADER */
     header {
-      background-color: #003366;
-      color: white;
-      padding: 30px 20px;
-      text-align: center;
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter:blur(20px);
+      background:linear-gradient(to bottom,rgba(4,7,14,0.96),transparent);
+      border-bottom:1px solid rgba(255,255,255,0.12);
     }
-    section {
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
+
+    .nav {
+      padding:1rem 0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
     }
-    h1, h2 {
-      color: #003366;
+
+    .nav-brand {
+      display:flex;
+      align-items:center;
+      gap:.8rem;
     }
-    .contact {
-      background: #fff;
-      padding: 20px;
-      border-left: 5px solid #003366;
-      margin-top: 30px;
+
+    .nav-logo {
+      width:44px; height:44px;
+      border-radius:999px;
+      background:
+        radial-gradient(circle at 0 0,var(--accent-gold),transparent 60%),
+        radial-gradient(circle at 100% 100%,var(--accent-blue),transparent 60%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:
+        0 0 0 2px rgba(255,255,255,0.16),
+        0 14px 32px rgba(0,0,0,0.85);
     }
+
+    .nav-logo span {
+      font-family:"Space Grotesk",sans-serif;
+      font-weight:700;
+      font-size:1.1rem;
+      letter-spacing:0.08em;
+    }
+
+    .nav-text { display:flex; flex-direction:column; gap:.1rem; }
+
+    .nav-title {
+      font-family:"Space Grotesk",sans-serif;
+      font-size:1.1rem;
+      text-transform:uppercase;
+      letter-spacing:0.16em;
+    }
+
+    .nav-subtitle {
+      font-size:.72rem;
+      text-transform:uppercase;
+      letter-spacing:0.18em;
+      color:var(--text-muted);
+    }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:1.4rem;
+      font-size:.85rem;
+    }
+
+    .nav-links a {
+      color:var(--text-muted);
+      text-decoration:none;
+      position:relative;
+      padding-bottom:3px;
+      transition:color var(--transition-fast);
+    }
+
+    .nav-links a::after {
+      content:"";
+      position:absolute;
+      left:0; bottom:0;
+      width:0; height:2px;
+      border-radius:999px;
+      background:linear-gradient(to right,var(--accent-gold),var(--accent-blue));
+      transition:width var(--transition-fast);
+    }
+
+    .nav-links a:hover { color:var(--text-main); }
+    .nav-links a:hover::after { width:100%; }
+
+    .nav-cta {
+      font-size:.75rem;
+      text-transform:uppercase;
+      letter-spacing:0.18em;
+      border-radius:999px;
+      padding:.45rem 1.25rem;
+      border:1px solid rgba(255,255,255,0.22);
+      background:linear-gradient(135deg,rgba(247,176,89,0.28),rgba(58,167,255,0.28));
+      color:var(--text-main);
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap:.45rem;
+      transition:
+        background var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        border-color var(--transition-fast);
+    }
+
+    .nav-cta span { font-size:1.1rem; }
+
+    .nav-cta:hover {
+      background:linear-gradient(135deg,var(--accent-gold),var(--accent-blue));
+      border-color:transparent;
+      transform:translateY(-1px);
+      box-shadow:0 16px 32px rgba(0,0,0,0.9);
+    }
+
+    /* HERO */
+    .hero { padding:3.2rem 0 3.7rem; }
+
+    .hero-grid {
+      display:grid;
+      grid-template-columns:minmax(0,3.1fr) minmax(0,2.4fr);
+      gap:3.2rem;
+      align-items:center;
+    }
+
+    .eyebrow {
+      display:inline-flex;
+      align-items:center;
+      gap:.55rem;
+      padding:.35rem .9rem;
+      border-radius:999px;
+      background:rgba(5,10,20,0.96);
+      border:1px solid rgba(255,255,255,0.18);
+      font-size:.7rem;
+      text-transform:uppercase;
+      letter-spacing:0.18em;
+      color:var(--text-muted);
+      margin-bottom:1.1rem;
+    }
+
+    .eyebrow-dot {
+      width:8px; height:8px;
+      border-radius:999px;
+      background:radial-gradient(circle,var(--accent-gold),var(--accent-blue));
+      box-shadow:0 0 14px rgba(247,176,89,0.9);
+    }
+
+    .hero-title {
+      font-family:"Space Grotesk",sans-serif;
+      font-size:clamp(2.6rem,4.2vw,3.4rem);
+      line-height:1.05;
+      margin-bottom:1rem;
+      text-shadow:0 18px 40px rgba(0,0,0,0.96);
+      letter-spacing:0.02em;
+    }
+
+    .hero-title span.highlight {
+      background:linear-gradient(120deg,var(--accent-gold),var(--accent-blue));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .hero-subtitle {
+      font-size:.98rem;
+      color:var(--text-muted);
+      max-width:34rem;
+      line-height:1.7;
+      margin-bottom:1.8rem;
+    }
+
+    .hero-tags {
+      display:flex;
+      flex-wrap:wrap;
+      gap:.55rem;
+      margin-bottom:2rem;
+    }
+
+    .tag-pill {
+      font-size:.78rem;
+      padding:.45rem .95rem;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.16);
+      background:radial-gradient(circle at top left,var(--accent-soft-gold),transparent 70%);
+      color:var(--text-muted);
+      display:inline-flex;
+      align-items:center;
+      gap:.45rem;
+    }
+
+    .tag-pill span.dot {
+      width:6px; height:6px;
+      border-radius:999px;
+      background:var(--accent-blue);
+    }
+
+    .hero-actions {
+      display:flex;
+      flex-wrap:wrap;
+      gap:.95rem;
+      align-items:center;
+      margin-bottom:1.6rem;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      border-radius:999px;
+      padding:.75rem 1.7rem;
+      cursor:pointer;
+      font-size:.82rem;
+      text-transform:uppercase;
+      letter-spacing:0.18em;
+      border:1px solid transparent;
+      display:inline-flex;
+      align-items:center;
+      gap:.6rem;
+      transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast);
+    }
+
+    .btn-primary {
+      background:linear-gradient(135deg,var(--accent-gold),var(--accent-blue));
+      color:#05070c;
+      box-shadow:0 18px 32px rgba(0,0,0,0.9);
+    }
+
+    .btn-primary:hover {
+      transform:translateY(-2px) scale(1.01);
+      box-shadow:0 24px 44px rgba(0,0,0,1);
+    }
+
+    .btn-ghost {
+      border-color:rgba(255,255,255,0.24);
+      background:rgba(5,11,18,0.96);
+      color:var(--text-main);
+    }
+
+    .btn-ghost:hover {
+      background:rgba(5,11,18,1);
+      border-color:var(--accent-gold);
+      transform:translateY(-1px);
+    }
+
+    .btn-icon { font-size:1.1rem; transform:translateY(1px); }
+
+    .hero-meta {
+      display:flex;
+      flex-wrap:wrap;
+      gap:2.2rem;
+      font-size:.8rem;
+      color:var(--text-muted);
+    }
+
+    .meta-block { display:flex; flex-direction:column; gap:.25rem; }
+
+    .meta-label {
+      font-size:.7rem;
+      text-transform:uppercase;
+      letter-spacing:0.18em;
+      color:rgba(215,225,240,0.95);
+    }
+
+    .meta-value { font-size:.9rem; }
+
+    .meta-value a {
+      color:var(--accent-gold);
+      text-decoration:none;
+    }
+    .meta-value a:hover { text-decoration:underline; }
+
+    /* HERO VISUAL */
+    .hero-visual { position:relative; }
+
+    .hero-card {
+      border-radius:var(--radius-xl);
+      background:radial-gradient(circle at top, rgba(255,255,255,0.08), rgba(7,13,24,0.98));
+      padding:1.2rem 1.1rem 1.3rem;
+      border:1px solid var(--border-soft);
+      box-shadow:var(--shadow-strong);
+      overflow:hidden;
+      position:relative;
+      backdrop-filter:blur(18px);
+    }
+
+    .hero-card::before {
+      content:"";
+      position:absolute; inset:-45%;
+      background:
+        radial-gradient(circle at 0 0, rgba(247,176,89,0.32), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(58,167,255,0.36), transparent 55%);
+      opacity:.9;
+      mix-blend-mode:screen;
+      pointer-events:none;
+    }
+
+    .hero-chip {
+      position:absolute;
+      inset:1.1rem 1.1rem auto auto;
+      z-index:2;
+      padding:.3rem .8rem;
+      border-radius:999px;
+      font-size:.72rem;
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      background:rgba(5,9,18,0.98);
+      border:1px solid rgba(255,255,255,0.3);
+    }
+
+    .hero-images-grid {
+      display:grid;
+      grid-template-columns:2fr 1.3fr;
+      gap:.8rem;
+      position:relative;
+      z-index:1;
+    }
+
+    .hero-img-main,
+    .hero-img-small {
+      border-radius:1.3rem;
+      overflow:hidden;
+      position:relative;
+      isolation:isolate;
+    }
+
+    .hero-img-main { height:250px; }
+    .hero-img-small { height:115px; }
+
+    .hero-img-main img,
+    .hero-img-small img {
+      width:100%; height:100%;
+      display:block;
+      object-fit:cover;
+      filter:contrast(1.08) saturate(1.05);
+      transform-origin:center;
+      transition:transform .8s ease-out;
+    }
+
+    .hero-img-main::after,
+    .hero-img-small::after {
+      content:"";
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(4,8,16,0.65), transparent);
+      mix-blend-mode:multiply;
+    }
+
+    .hero-card:hover .hero-img-main img { transform:scale(1.06); }
+    .hero-card:hover .hero-img-small img { transform:scale(1.08); }
+
+    .hero-floating {
+      position:absolute;
+      right:.7rem;
+      bottom:.6rem;
+      transform:translateY(10%);
+      width:60%;
+      border-radius:1.4rem;
+      background:rgba(5,9,18,0.98);
+      border:1px solid rgba(255,255,255,0.22);
+      padding:.85rem .95rem;
+      box-shadow:0 18px 40px rgba(0,0,0,0.98);
+      z-index:2;
+      animation:floatCard 7s ease-in-out infinite;
+    }
+
+    .floating-title { font-size:.88rem; margin-bottom:.25rem; }
+    .floating-sub { font-size:.74rem; color:var(--text-muted); margin-bottom:.6rem; }
+
+    .floating-row {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:.45rem;
+    }
+
+    .floating-badge {
+      font-size:.7rem;
+      padding:.4rem .45rem;
+      border-radius:.9rem;
+      border:1px solid rgba(247,176,89,0.9);
+      background:radial-gradient(circle at top left,var(--accent-soft-gold),transparent 70%);
+    }
+
+    .floating-badge.alt {
+      border-color:rgba(58,167,255,0.95);
+      background:radial-gradient(circle at bottom right,var(--accent-soft-blue),transparent 70%);
+    }
+
+    /* SECTIONS */
+    section { padding:2.5rem 0 0; }
+
+    .section-header {
+      display:flex;
+      justify-content:space-between;
+      gap:1.2rem;
+      align-items:flex-end;
+      margin-bottom:1.9rem;
+    }
+
+    .section-kicker {
+      font-size:.76rem;
+      text-transform:uppercase;
+      letter-spacing:.2em;
+      color:var(--text-muted);
+    }
+
+    .section-title {
+      font-family:"Space Grotesk",sans-serif;
+      font-size:1.7rem;
+    }
+
+    .section-text {
+      font-size:.9rem;
+      color:var(--text-muted);
+      max-width:32rem;
+      line-height:1.6;
+    }
+
+    /* SERVICES */
+    .services-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:1.1rem;
+    }
+
+    .service-card {
+      border-radius:1.4rem;
+      padding:1.05rem 1rem 1.2rem;
+      border:1px solid var(--border-soft);
+      background:radial-gradient(circle at top, rgba(255,255,255,0.04), rgba(6,12,22,0.98));
+      box-shadow:0 16px 38px rgba(0,0,0,0.85);
+      cursor:pointer;
+      transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        border-color var(--transition-fast),
+        background var(--transition-fast);
+    }
+
+    .service-card:hover {
+      transform:translateY(-6px);
+      box-shadow:0 20px 46px rgba(0,0,0,0.98);
+      border-color:rgba(247,176,89,0.9);
+      background:radial-gradient(circle at bottom, rgba(58,167,255,0.24), rgba(6,12,22,1));
+    }
+
+    .service-icon {
+      width:28px; height:28px;
+      border-radius:999px;
+      background:
+        radial-gradient(circle at 0 0,var(--accent-gold),transparent 65%),
+        radial-gradient(circle at 100% 100%,var(--accent-blue),transparent 70%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.2rem;
+      margin-bottom:.75rem;
+    }
+
+    .service-title { font-size:.96rem; margin-bottom:.3rem; }
+    .service-text { font-size:.82rem; color:var(--text-muted); margin-bottom:.8rem; }
+
+    .service-tag {
+      font-size:.72rem;
+      text-transform:uppercase;
+      letter-spacing:.17em;
+      color:rgba(225,230,245,0.96);
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display:grid;
+      grid-template-columns:minmax(0,1.6fr) minmax(0,1.3fr);
+      gap:2.3rem;
+      align-items:center;
+    }
+
+    .about-card {
+      border-radius:var(--radius-xl);
+      padding:1.4rem 1.6rem 1.6rem;
+      border:1px solid var(--border-soft);
+      background:radial-gradient(circle at top left, rgba(255,255,255,0.06), rgba(6,12,24,0.98));
+      box-shadow:var(--shadow-strong);
+    }
+
+    .about-card h3 {
+      font-family:"Space Grotesk",sans-serif;
+      font-size:1.45rem;
+      margin-bottom:.7rem;
+    }
+
+    .about-card p {
+      font-size:.9rem;
+      color:var(--text-muted);
+      margin-bottom:1.05rem;
+      line-height:1.75;
+    }
+
+    .about-list {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:.85rem;
+      font-size:.83rem;
+    }
+
+    .about-item {
+      display:flex;
+      align-items:flex-start;
+      gap:.5rem;
+    }
+
+    .about-dot {
+      width:18px; height:18px;
+      border-radius:999px;
+      background:var(--accent-soft-gold);
+      border:1px solid rgba(247,176,89,0.9);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:.78rem;
+    }
+
+    .about-aside {
+      border-radius:var(--radius-xl);
+      padding:1.2rem 1.4rem 1.3rem;
+      border:1px dashed rgba(255,255,255,0.24);
+      background:rgba(5,9,18,0.98);
+      font-size:.84rem;
+      color:var(--text-muted);
+    }
+
+    .about-aside strong { color:#f8fbff; }
+
+    .about-aside-row {
+      margin-top:.7rem;
+      display:flex;
+      flex-direction:column;
+      gap:.15rem;
+    }
+
+    .aside-label {
+      font-size:.74rem;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      color:rgba(219,226,243,0.95);
+    }
+
+    /* CONTACT */
+    .contact-section { margin-top:2.7rem; margin-bottom:3.3rem; }
+
+    .contact-card {
+      border-radius:var(--radius-xl);
+      padding:1.6rem 1.8rem 1.8rem;
+      border:1px solid rgba(247,176,89,0.9);
+      background:radial-gradient(circle at top, rgba(247,176,89,0.22), rgba(6,12,22,1));
+      box-shadow:0 18px 42px rgba(0,0,0,0.96);
+      display:grid;
+      grid-template-columns:minmax(0,1.7fr) minmax(0,1.3fr);
+      gap:2.1rem;
+      align-items:center;
+    }
+
+    .contact-card h3 {
+      font-family:"Space Grotesk",sans-serif;
+      font-size:1.45rem;
+      margin-bottom:.65rem;
+    }
+
+    .contact-card p { font-size:.9rem; margin-bottom:1.2rem; }
+
+    .contact-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:.95rem 1.6rem;
+      font-size:.86rem;
+    }
+
+    .info-label {
+      font-size:.76rem;
+      text-transform:uppercase;
+      letter-spacing:.17em;
+      color:rgba(39,27,8,0.96);
+    }
+
+    .info-value { font-size:.9rem; }
+
+    .info-value a {
+      color:#140c05;
+      text-decoration:none;
+      border-bottom:1px solid rgba(20,12,5,0.3);
+    }
+
+    .info-value a:hover { border-color:rgba(20,12,5,0.85); }
+
+    .contact-hint {
+      border-radius:1.2rem;
+      padding:1rem 1.1rem;
+      background:rgba(5,9,18,0.98);
+      border:1px solid rgba(255,255,255,0.25);
+      font-size:.83rem;
+      color:var(--text-muted);
+    }
+
+    .contact-hint a {
+      color:var(--accent-blue);
+      text-decoration:none;
+    }
+    .contact-hint a:hover { text-decoration:underline; }
+
+    .contact-mini {
+      margin-top:.8rem;
+      padding-top:.7rem;
+      border-top:1px dashed rgba(255,255,255,0.18);
+      font-size:.78rem;
+    }
+
+    /* FOOTER */
     footer {
-      background-color: #003366;
-      color: white;
-      text-align: center;
-      padding: 15px;
-      margin-top: 50px;
+      border-top:1px solid rgba(255,255,255,0.12);
+      padding:1.6rem 0 2.1rem;
+      font-size:.78rem;
+      color:var(--text-muted);
+    }
+
+    .footer-row {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:.9rem;
+      flex-wrap:wrap;
+    }
+
+    .footer-row a { color:var(--text-muted); text-decoration:none; }
+    .footer-row a:hover { color:var(--accent-gold); }
+
+    /* ANIMATIONS & RESPONSIVE */
+    @keyframes floatCard {
+      0%,100% { transform:translateY(10%); }
+      50% { transform:translateY(3%); }
+    }
+
+    .reveal {
+      opacity:0;
+      transform:translateY(24px);
+      transition:opacity .7s ease-out, transform .7s ease-out;
+    }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    @media (max-width:960px) {
+      .hero-grid { grid-template-columns:minmax(0,1fr); }
+      .hero-visual { order:-1; }
+      .contact-card { grid-template-columns:minmax(0,1fr); }
+      .about-grid { grid-template-columns:minmax(0,1fr); }
+    }
+
+    @media (max-width:780px) {
+      .nav-links { display:none; }
+      .services-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .contact-grid { grid-template-columns:minmax(0,1fr); }
+    }
+
+    @media (max-width:560px) {
+      .services-grid { grid-template-columns:minmax(0,1fr); }
+      .hero-card { padding:.95rem; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>CAP Garland, LLC</h1>
-    <p>Private Investment Fund</p>
-  </header>
+  <div class="bg-glow"></div>
+  <div class="bg-noise"></div>
 
-  <section>
-    <h2>About Us</h2>
-    <p>CAP Garland, LLC is a Washington-based private investment fund focused on delivering value through diversified investment strategies.</p>
+  <div class="page-wrapper">
+    <!-- HEADER -->
+    <header>
+      <div class="max-width">
+        <nav class="nav">
+          <div class="nav-brand">
+            <div class="nav-logo"><span>A34</span></div>
+            <div class="nav-text">
+              <div class="nav-title">ADEGA 34 HOLDINGS LIMITED</div>
+              <div class="nav-subtitle">Επενδύσεις & Ακίνητη Περιουσία</div>
+            </div>
+          </div>
+          <div class="nav-links">
+            <a href="#services">Υπηρεσίες</a>
+            <a href="#about">Η Εταιρεία</a>
+            <a href="#contact">Επικοινωνία</a>
+            <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+              Ζητήστε ενημέρωση <span>↗</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
 
-    <h2>Contact</h2>
-    <div class="contact">
-      <p><strong>Address:</strong> 915 W 2nd Ave, Spokane, WA 99201</p>
-      <p><strong>Email:</strong> <a href="mailto:ryanberg@capgarland.shop">ryanberg@capgarland.shop</a></p>
-      <p><strong>Phone:</strong> (509) 822-3850</p>
-    </div>
-  </section>
+    <!-- MAIN -->
+    <main class="max-width">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="hero-content reveal">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              3095 · Λεμεσός · Κύπρος
+            </div>
+            <h1 class="hero-title">
+              Δομημένες <span class="highlight">επενδύσεις</span> και
+              χαρτοφυλάκιο ακινήτων με έδρα τη Λεμεσό.
+            </h1>
+            <p class="hero-subtitle">
+              Η <strong>ADEGA 34 HOLDINGS LIMITED</strong> είναι εταιρεία συμμετοχών
+              με έμφαση στη διαχείριση επενδύσεων και ακινήτων στην Κύπρο και στο
+              εξωτερικό. Συνδυάζουμε στρατηγική προσέγγιση, προσεκτική επιλογή
+              έργων και μακροχρόνια προοπτική αξίας.
+            </p>
 
-  <footer>
-    &copy; 2025 CAP Garland, LLC. All rights reserved.
-  </footer>
+            <div class="hero-tags">
+              <div class="tag-pill">
+                <span class="dot"></span> Επενδύσεις σε ακίνητη περιουσία
+              </div>
+              <div class="tag-pill">
+                <span class="dot"></span> Εταιρικές συμμετοχές & holding structure
+              </div>
+              <div class="tag-pill">
+                <span class="dot"></span> Μακροπρόθεσμη δημιουργία αξίας
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button class="btn-primary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+                Δείτε τις υπηρεσίες
+                <span class="btn-icon">↗</span>
+              </button>
+              <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+                Επικοινωνήστε μαζί μας
+              </button>
+            </div>
+
+            <div class="hero-meta">
+              <div class="meta-block">
+                <span class="meta-label">Στοιχεία Επικοινωνίας</span>
+                <span class="meta-value">
+                  <a href="mailto:info@ulventoz.shop">info@ulventoz.shop</a><br/>
+                  <a href="tel:+35795567383">+357 95 56 73 83</a>
+                </span>
+              </div>
+              <div class="meta-block">
+                <span class="meta-label">Διεύθυνση</span>
+                <span class="meta-value">
+                  3095<br/>
+                  Λεμεσός, Κύπρος · Cyprus
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal">
+            <div class="hero-card">
+              <div class="hero-chip">
+                Investment overview · ADEGA 34
+              </div>
+
+              <div class="hero-images-grid">
+                <div class="hero-img-main">
+                  <img src="https://gusn.mosreg.ru/upload/files/H/p/Hpl6EsO16cKO9maa2duYjC5pUJ8ANbAtc5tLINbVMc6pnXPqT6R6m33wEGEuUUTUMMOj54ipuSHxE42cbGHKfg5N9CHCJVwa.jpg" alt="Σύγχρονη επιχειρηματική περιοχή">
+                </div>
+                <div style="display:flex; flex-direction:column; gap:.8rem;">
+                  <div class="hero-img-small">
+                    <img src="https://avatars.mds.yandex.net/i?id=db5395c1e3b2ff5408ec8d473eaaef00c704300e-4709974-images-thumbs&n=13" alt="Κτίριο γραφείων">
+                  </div>
+                  <div class="hero-img-small">
+                    <img src="https://avatars.mds.yandex.net/i?id=cd198136b17c4f329d97390d97f569c1f75f7d53-12384317-images-thumbs&n=13" alt="Αστικό τοπίο τη νύχτα">
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-floating">
+                <div class="floating-title">Εστίαση σε ποιότητα & σταθερότητα</div>
+                <div class="floating-sub">
+                  Επιλογή έργων με ισχυρά θεμελιώδη, σταθερά έσοδα και δυνατότητα
+                  περαιτέρω ανάπτυξης στο μέλλον.
+                </div>
+                <div class="floating-row">
+                  <div class="floating-badge">
+                    Συνδυασμός κυπριακών και διεθνών συμμετοχών.
+                  </div>
+                  <div class="floating-badge alt">
+                    Διαφάνεια, εταιρική διακυβέρνηση και δομημένη πληροφόρηση.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker">Υπηρεσίες & Δραστηριότητες</div>
+            <h2 class="section-title">Τι κάνει η ADEGA 34 HOLDINGS LIMITED</h2>
+          </div>
+          <p class="section-text">
+            Η εταιρεία λειτουργεί ως πλατφόρμα συμμετοχών και επενδύσεων, με
+            κύρια εστίαση σε ακίνητα, εταιρικές συμμετοχές και επιλεγμένες
+            επιχειρηματικές πρωτοβουλίες που συνδέονται με τη Λεμεσό και την
+            ευρύτερη περιοχή.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon">🏢</div>
+            <h3 class="service-title">Ακίνητη περιουσία</h3>
+            <p class="service-text">
+              Απόκτηση, διαχείριση και ανάπτυξη ακινήτων με έμφαση σε εμπορικούς
+              και μικτούς χώρους σε στρατηγικές τοποθεσίες.
+            </p>
+            <div class="service-tag">Real Estate</div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">📈</div>
+            <h3 class="service-title">Εταιρικές συμμετοχές</h3>
+            <p class="service-text">
+              Συμμετοχή σε εταιρείες και έργα με υγιή επιχειρηματικά μοντέλα
+              και προοπτικές ανάπτυξης.
+            </p>
+            <div class="service-tag">Holdings</div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">🤝</div>
+            <h3 class="service-title">Μακροχρόνιες συνεργασίες</h3>
+            <p class="service-text">
+              Δημιουργία συνεργασιών με επενδυτές και εταίρους που μοιράζονται
+              κοινή φιλοσοφία διαχείρισης κινδύνου και αξίας.
+            </p>
+            <div class="service-tag">Partnerships</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker">Λεμεσός · Κύπρος</div>
+            <h2 class="section-title">Γιατί η βάση μας είναι στην καρδιά της Λεμεσού</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card reveal">
+            <h3>Ένα διεθνές κέντρο με τοπικό χαρακτήρα</h3>
+            <p>
+              Η Λεμεσός συνδυάζει διεθνή προσανατολισμό, δυναμική αγορά ακινήτων
+              και ισχυρή επιχειρηματική κοινότητα. Η ADEGA 34 HOLDINGS LIMITED
+              αξιοποιεί αυτό το περιβάλλον για να αναπτύξει χαρτοφυλάκιο με
+              υγιή ισορροπία μεταξύ απόδοσης και σταθερότητας.
+            </p>
+            <div class="about-list">
+              <div class="about-item">
+                <div class="about-dot">✓</div>
+                <span>Σύνδεση με διεθνείς επενδυτές και αγορές.</span>
+              </div>
+              <div class="about-item">
+                <div class="about-dot">✓</div>
+                <span>Πρόσβαση σε αναπτυσσόμενους κλάδους και έργα.</span>
+              </div>
+              <div class="about-item">
+                <div class="about-dot">✓</div>
+                <span>Ισχυρή έμφαση στη συμμόρφωση και στη δομή.</span>
+              </div>
+              <div class="about-item">
+                <div class="about-dot">✓</div>
+                <span>Μακροπρόθεσμη συνεργασία με επαγγελματίες συμβούλους.</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="about-aside reveal">
+            <strong>Βασικές πληροφορίες</strong>
+            <div class="about-aside-row">
+              <div class="aside-label">Επωνυμία</div>
+              <div>ADEGA 34 HOLDINGS LIMITED</div>
+            </div>
+            <div class="about-aside-row">
+              <div class="aside-label">Διεύθυνση</div>
+              <div>
+                3095<br/>
+                Λεμεσός, Κύπρος · Cyprus
+              </div>
+            </div>
+            <div class="about-aside-row">
+              <div class="aside-label">Επικοινωνία</div>
+              <div>
+                Email : <a href="mailto:info@ulventoz.shop">info@ulventoz.shop</a><br/>
+                Τηλέφωνο : <a href="tel:+35795567383">+357 95 56 73 83</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="contact-section">
+        <div class="contact-card reveal">
+          <div>
+            <h3>Επικοινωνήστε για συνεργασία ή πληροφορίες</h3>
+            <p>
+              Ενδιαφέρεστε για κοινή επένδυση, έργο ακινήτων ή στρατηγική
+              συνεργασία; Στείλτε μας τα βασικά στοιχεία του project σας και θα
+              σας απαντήσουμε με τις δυνατότητες και τα επόμενα βήματα.
+            </p>
+
+            <div class="contact-grid">
+              <div>
+                <div class="info-label">Email</div>
+                <div class="info-value">
+                  <a href="mailto:info@ulventoz.shop">info@ulventoz.shop</a>
+                </div>
+              </div>
+              <div>
+                <div class="info-label">Τηλέφωνο</div>
+                <div class="info-value">
+                  <a href="tel:+35795567383">+357 95 56 73 83</a>
+                </div>
+              </div>
+              <div>
+                <div class="info-label">Διεύθυνση</div>
+                <div class="info-value">
+                  3095<br/>
+                  Λεμεσός, Κύπρος · Cyprus
+                </div>
+              </div>
+              <div>
+                <div class="info-label">Ενδεικτικά θέματα</div>
+                <div class="info-value">
+                  Επενδυτικές προτάσεις, έργα ακινήτων, εταιρικές συμμετοχές,
+                  δομή συνεργασίας και διαχείριση χαρτοφυλακίου.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="contact-hint">
+              📍 <strong>Πώς θα μας βρείτε</strong><br/>
+              Μπορείτε να εντοπίσετε την περιοχή μας στη Λεμεσό μέσω χάρτη και να
+              οργανώσουμε συνάντηση κατόπιν ραντεβού.
+              <div class="contact-mini">
+                Στο μήνυμά σας, προσθέστε λίγες γραμμές για το προφίλ σας, το
+                μέγεθος της επένδυσης και τον χρονικό ορίζοντα που έχετε.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="max-width footer-row">
+        <span>© <span id="year"></span> ADEGA 34 HOLDINGS LIMITED · Όλα τα δικαιώματα κατοχυρωμένα.</span>
+        <span>Δομημένες επενδύσεις & ακίνητη περιουσία από τη Λεμεσό, Κύπρος. 🏙️</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Δυναμικό έτος
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Εφέ εμφάνισης κατά το scroll
+    const revealEls = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  </script>
 </body>
 </html>
